@@ -1,0 +1,92 @@
+<%@ page import="java.sql.*" %>
+<%@ page import="javax.servlet.http.*" %>
+
+<%
+    String username = (String) session.getAttribute("username");
+    String role = (String) session.getAttribute("role");
+
+    if (username == null || !role.equals("admin")) {
+        response.sendRedirect("login.jsp");
+    }
+%>
+
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+<h3>Welcome, <%= username %></h3>
+
+<hr>
+
+<h3>All Users</h3>
+
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Username</th>
+    <th>Role</th>
+</tr>
+
+<%
+    try {
+        Connection con = DBConnection.getConnection();
+        Statement st = con.createStatement();
+        ResultSet rs = st.executeQuery("SELECT * FROM users");
+
+        while (rs.next()) {
+%>
+<tr>
+    <td><%= rs.getInt("id") %></td>
+    <td><%= rs.getString("username") %></td>
+    <td><%= rs.getString("role") %></td>
+</tr>
+<%
+        }
+        con.close();
+    } catch(Exception e) {
+        e.printStackTrace();
+    }
+%>
+
+</table>
+
+<hr>
+
+<h3>All Uploaded Files</h3>
+
+<table border="1">
+<tr>
+    <th>File ID</th>
+    <th>Owner</th>
+</tr>
+
+<%
+    try {
+        Connection con = DBConnection.getConnection();
+        Statement st = con.createStatement();
+        ResultSet rs = st.executeQuery("SELECT * FROM files");
+
+        while (rs.next()) {
+%>
+<tr>
+    <td><%= rs.getInt("file_id") %></td>
+    <td><%= rs.getString("owner") %></td>
+</tr>
+<%
+        }
+        con.close();
+    } catch(Exception e) {
+        e.printStackTrace();
+    }
+%>
+
+</table>
+
+<br><br>
+<a href="login.jsp">Logout</a>
+
+</body>
+</html>

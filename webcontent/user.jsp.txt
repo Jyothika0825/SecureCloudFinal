@@ -1,0 +1,7 @@
+<h2>User Dashboard</h2>
+
+<form action="DownloadServlet" method="post">
+    Enter File ID:
+    <input type="text" name="fileId">
+    <input type="submit" value="Download">
+</form>

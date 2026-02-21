@@ -1,0 +1,7 @@
+<h2>Owner Dashboard</h2>
+
+<form action="UploadServlet" method="post">
+    Enter File Content:<br>
+    <textarea name="filedata"></textarea><br><br>
+    <input type="submit" value="Upload File">
+</form>

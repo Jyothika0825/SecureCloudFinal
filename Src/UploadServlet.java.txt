@@ -1,0 +1,33 @@
+import java.io.IOException;
+import javax.servlet.*;
+import javax.servlet.http.*;
+import java.sql.*;
+
+public class UploadServlet extends HttpServlet {
+
+    protected void doPost(HttpServletRequest request,
+                          HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String data = request.getParameter("filedata");
+        String owner = (String) request.getSession().getAttribute("username");
+
+        try {
+            String encrypted = AESUtil.encrypt(data);
+
+            Connection con = DBConnection.getConnection();
+
+            PreparedStatement ps = con.prepareStatement(
+                    "INSERT INTO files(owner, encrypted_data) VALUES(?, ?)");
+
+            ps.setString(1, owner);
+            ps.setString(2, encrypted);
+            ps.executeUpdate();
+
+            response.sendRedirect("owner.jsp");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
